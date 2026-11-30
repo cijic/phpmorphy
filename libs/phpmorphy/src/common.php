@@ -155,6 +155,8 @@ class phpMorphy_WordDescriptor_Collection_Serializer {
     }
 }
 
+// Properties with two leading underscores are created lazily in __get(), so they cannot be declared.
+#[\AllowDynamicProperties]
 class phpMorphy {
     const RESOLVE_ANCODES_AS_TEXT = 0;
     const RESOLVE_ANCODES_AS_DIALING = 1;
