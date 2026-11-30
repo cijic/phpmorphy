@@ -64,7 +64,8 @@ abstract class phpMorphy_GrammemsProvider_Base implements phpMorphy_GrammemsProv
     }
 
     static function flatizeArray($array) {
-        return call_user_func_array('array_merge', $array);
+        // array_values(): since PHP 8.0 string keys are treated as named arguments of array_merge().
+        return array_merge(...array_values($array));
     }
 
     public function getGrammems($partOfSpeech) {
